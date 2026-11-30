@@ -863,7 +863,7 @@ function useOnGroundItem(a, b)
     local dest = nil
     for i, tile in ipairs(g_map.getTiles(posz())) do
         for j, item in ipairs(tile:getItems()) do
-            if item:getId() == id then
+            if item:getId() == b then
                 dest = item
                 break
             end
