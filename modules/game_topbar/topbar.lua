@@ -346,7 +346,7 @@ function menu(mouseButton)
     local expPanel = topBar.Experience
     local start = expPanel:isVisible() and "Hide" or "Show"
     menu:addOption(start .. " Experience Level",
-                   function() toggleSkillPanel(id) end)
+                   function() toggleSkillPanel("Experience") end)
     for i, child in ipairs(topBar.skills:getChildren()) do
         local id = child:getId()
         if id ~= "stats" then
