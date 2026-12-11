@@ -445,11 +445,14 @@ if rootWidget then
         t = t or {}
         UI.Container(function()
             t = contListWindow.sortList:getItems()
-            config.list[k].items = t
+            -- no backpack entry selected yet (or it was removed)
+            if k and config.list[k] then
+                config.list[k].items = t
+            end
             end, true, nil, contListWindow.sortList) 
         contListWindow.sortList:setItems(t)
     end
-    refreshSortList(t)
+    refreshSortList()
 
     local refreshContNames = function(tFocus)
         local storageVal = config.list
