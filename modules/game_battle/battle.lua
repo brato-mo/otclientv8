@@ -100,8 +100,8 @@ function terminate()
     onPositionChange = onPlayerPositionChange
   })
   disconnect(Creature, {
-    onAppear = onCreatureAppear,
-    onDisappear = onCreatureDisappear
+    onAppear = updateSquare,
+    onDisappear = updateSquare
   })  
   disconnect(g_game, { 
     onAttackingCreatureChange = updateSquare,
