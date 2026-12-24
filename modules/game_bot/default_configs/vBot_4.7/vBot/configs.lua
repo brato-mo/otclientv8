@@ -33,7 +33,7 @@ if g_resources.fileExists(healBotFile) then
       return json.decode(g_resources.readFileContents(healBotFile)) 
     end)
     if not status then
-      return onError("Error while reading config file (" .. healBotFile .. "). To fix this problem you can delete HealBot.json. Details: " .. result)
+      return error("Error while reading config file (" .. healBotFile .. "). To fix this problem you can delete HealBot.json. Details: " .. result)
     end
     HealBotConfig = result
 end
@@ -44,7 +44,7 @@ if g_resources.fileExists(attackBotFile) then
       return json.decode(g_resources.readFileContents(attackBotFile)) 
     end)
     if not status then
-      return onError("Error while reading config file (" .. attackBotFile .. "). To fix this problem you can delete HealBot.json. Details: " .. result)
+      return error("Error while reading config file (" .. attackBotFile .. "). To fix this problem you can delete HealBot.json. Details: " .. result)
     end
     AttackBotConfig = result
 end
@@ -55,7 +55,7 @@ if g_resources.fileExists(suppliesFile) then
       return json.decode(g_resources.readFileContents(suppliesFile)) 
     end)
     if not status then
-      return onError("Error while reading config file (" .. suppliesFile .. "). To fix this problem you can delete HealBot.json. Details: " .. result)
+      return error("Error while reading config file (" .. suppliesFile .. "). To fix this problem you can delete HealBot.json. Details: " .. result)
     end
     SuppliesConfig = result
 end
@@ -86,11 +86,11 @@ function vBotConfigSave(file)
     return json.encode(configTable, 2) 
   end)
   if not status then
-    return onError("Error while saving config. it won't be saved. Details: " .. result)
+    return error("Error while saving config. it won't be saved. Details: " .. result)
   end
   
   if result:len() > 100 * 1024 * 1024 then
-    return onError("config file is too big, above 100MB, it won't be saved")
+    return error("config file is too big, above 100MB, it won't be saved")
   end
 
   g_resources.writeFileContents(configFile, result)

@@ -473,13 +473,13 @@ function save()
 
     local status, result = pcall(function() return json.encode(settings, 2) end)
     if not status then
-        return onError(
+        return g_logger.error(
                    "Error while saving top bar settings. Data won't be saved. Details: " ..
                        result)
     end
 
     if result:len() > 100 * 1024 * 1024 then
-        return onError(
+        return g_logger.error(
                    "Something went wrong, file is above 100MB, won't be saved")
     end
 
@@ -494,7 +494,7 @@ function load()
             return json.decode(g_resources.readFileContents(settingsFile))
         end)
         if not status then
-            return onError(
+            return g_logger.error(
                        "Error while reading top bar settings file. To fix this problem you can delete storage.json. Details: " ..
                            result)
         end
