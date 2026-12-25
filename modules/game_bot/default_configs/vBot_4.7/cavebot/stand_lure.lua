@@ -33,11 +33,10 @@ local function reset(delay)
     if type(Supplies.hasEnough()) == 'table' then
         return
     end
-    delay = delay or 0
-    CaveBot.delay(delay)
     if delay == nil then
         enable = nil
     end
+    CaveBot.delay(delay or 0)
 end
 
 local resetRetries = false

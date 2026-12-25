@@ -223,6 +223,7 @@ SuppliesWindow.onVisibilityChange = function(widget, visible)
   end
 end
 
+local setProfileFocus
 local function refreshProfileList()
   local profiles = SuppliesConfig[panelName]
 
@@ -239,6 +240,18 @@ local function refreshProfileList()
         end
         profiles[k] = nil
         label:destroy()
+        if profiles.currentProfile == k then
+          -- the active profile was removed, switch to another one
+          for name, profile in pairs(profiles) do
+            if type(profile) == "table" then
+              profiles.currentProfile = name
+              config = profile
+              break
+            end
+          end
+          loadSettings()
+          setProfileFocus()
+        end
         vBotConfigSave("supply")
       end
       label.onDoubleClick = function(widget)
@@ -266,6 +279,7 @@ local function refreshProfileList()
         SuppliesConfig[panelName].currentProfile = text
         profiles[text] = profiles[k]
         profiles[k] = nil
+        k = text -- keep the key in sync for the next rename/remove
         vBotConfigSave("supply")
       end
     end
@@ -273,7 +287,7 @@ local function refreshProfileList()
 end
 refreshProfileList()
 
-local function setProfileFocus()
+setProfileFocus = function()
   for i, v in ipairs(SuppliesWindow.profiles:getChildren()) do
     local name = v:getText()
     if name == SuppliesConfig[panelName].currentProfile then
