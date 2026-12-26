@@ -288,7 +288,7 @@ function CaveBot.ReachDepot()
                           lockerTilePos.x = lockerTilePos.x + LOCKER_ACCESSTILE_MODIFIERS[item:getId()][1]
                           lockerTilePos.y = lockerTilePos.y + LOCKER_ACCESSTILE_MODIFIERS[item:getId()][2]
                     local lockerTile = g_map.getTile(lockerTilePos)
-                    if not lockerTile:hasCreature() then
+                    if lockerTile and not lockerTile:hasCreature() then
                         if findPath(pos(), tPos, 20, {ignoreNonPathable = false, precision = 1, ignoreCreatures = true}) then
                             local distance = getDistanceBetween(tPos, pPos)
                             table.insert(candidates, {pos=tPos, dist=distance})
@@ -303,7 +303,7 @@ function CaveBot.ReachDepot()
         end
     end
 
-    depositerLockerTarget = depositerLockerTarget or candidates[1].pos
+    depositerLockerTarget = depositerLockerTarget or (candidates[1] and candidates[1].pos)
 
     if depositerLockerTarget then
         if not CaveBot.MatchPosition(depositerLockerTarget) then
