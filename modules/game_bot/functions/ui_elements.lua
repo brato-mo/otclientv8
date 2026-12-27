@@ -388,7 +388,7 @@ UI.SwitchAndButton = function(params, callbackSwitch, callbackButton, callback, 
     if callbackSwitch then
         callbackSwitch()
     else
-        warn("callback not set!")
+        context.warn("callback not set!")
     end
   end
 
@@ -396,7 +396,7 @@ UI.SwitchAndButton = function(params, callbackSwitch, callbackButton, callback, 
     if callbackButton then
         callbackButton()
     else
-        warn("callback not set!")
+        context.warn("callback not set!")
     end
   end
 
