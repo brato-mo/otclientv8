@@ -760,9 +760,7 @@ function assignText(widget)
       for groupId, duration in pairs(spellData.group) do
         table.insert(newGroup, groupId)
       end
-      spellData.group = newGroup
 
-  
       settings[widget:getId()].type = TYPE.SPELL
       settings[widget:getId()].spellData = {
         words = spellData.words,
@@ -772,7 +770,7 @@ function assignText(widget)
         clip = Spells.getImageClip(SpellIcons[spellData.icon][1], 'Default'),
         name = spellData.spellName,
         param = paramText,
-        group = spellData.group,
+        group = newGroup, -- never write it back, SpellInfo is shared
         id = spellData.id
       }
     else -- is just text
@@ -830,8 +828,7 @@ function assignSpell(widget)
     for groupId, duration in pairs(spellData.group) do
       table.insert(newGroup, groupId)
     end
-    spellData.group = newGroup
-    
+
     widget:setId(spellData.id)
     widget:setText(spellName.."\n"..spellData.words)
     widget.voc = spellData.vocations
@@ -849,7 +846,7 @@ function assignSpell(widget)
       clip = widget.clip,
       name = spellName,
       param = spellData.parameter,
-      group = spellData.group,
+      group = newGroup, -- never write it back, SpellInfo is shared
       id = spellData.id
     }
   end
