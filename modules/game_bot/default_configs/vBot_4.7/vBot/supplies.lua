@@ -302,7 +302,12 @@ SuppliesWindow.newProfile.onClick = function()
   if n > 6 then
     return info("vBot[Supplies] - max profile count reached!")
   end
-  local name = "Profile #" .. n + 1
+  -- profiles can be removed or renamed, so skip names that are already taken
+  local index = n + 1
+  while SuppliesConfig[panelName]["Profile #" .. index] do
+    index = index + 1
+  end
+  local name = "Profile #" .. index
   SuppliesConfig[panelName][name] = {items = {}}
   refreshProfileList()
   setProfileFocus()

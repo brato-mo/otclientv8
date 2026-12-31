@@ -6,6 +6,7 @@ settings = {}
 
 local callDelay = 1000 -- each call delay is also increased by random values (0-callDelay/2)
 local dispatcher = {}
+local refreshEvent = nil
 
 function init()
   g_ui.importStyle('questlogwindow')
@@ -237,7 +238,12 @@ function refreshQuests()
     end
   end
 
-  scheduleEvent(refreshQuests, callDelay)
+  -- keep a single refresh loop, this function is also called on login and on track change
+  removeEvent(refreshEvent)
+  refreshEvent = scheduleEvent(function()
+    refreshEvent = nil
+    refreshQuests()
+  end, callDelay)
 end
 
 function refreshTrackerWidgets()
