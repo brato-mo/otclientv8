@@ -133,8 +133,9 @@ macro(200, function()
         for _, container in pairs(containers) do
             for __, item in ipairs(container:getItems()) do
                 for ___, userItem in ipairs(tables[i]) do
-                    if item:getId() == userItem then
-                        return i == 1 and freecap() < 150 and dropItem(item) or
+                    -- cap items are skipped while there is enough cap, so they don't block the other lists
+                    if item:getId() == userItem and (i ~= 1 or freecap() < 150) then
+                        return i == 1 and dropItem(item) or
                                i == 2 and use(item) or
                                i == 3 and dropItem(item)
                     end

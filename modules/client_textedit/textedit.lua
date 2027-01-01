@@ -47,7 +47,7 @@ function show(text, options, callback) -- callback = function(newText)
   if type(options) == 'function' then
     local tmp = callback
     callback = options
-    options = callback
+    options = tmp
   end
   options = options or {}
 

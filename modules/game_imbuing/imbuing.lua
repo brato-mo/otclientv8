@@ -168,9 +168,13 @@ function selectSlot(widget, slotId, activeSlot)
 
     clearImbue.cost:setText(activeSlot[3])
     if (bankGold + inventoryGold) < activeSlot[3] then
-      emptyImbue.clear:setEnabled(false)
-      emptyImbue.clear:setImageSource("/images/game/imbuing/imbue_empty")
-      emptyImbue.cost:setColor("red")
+      clearImbue.clear:setEnabled(false)
+      clearImbue.clear:setImageSource("/images/game/imbuing/imbue_empty")
+      clearImbue.cost:setColor("red")
+    else
+      clearImbue.clear:setEnabled(true)
+      clearImbue.clear:setImageSource("/images/game/imbuing/clear")
+      clearImbue.cost:setColor("white")
     end
 
     local yesCallback = function()
