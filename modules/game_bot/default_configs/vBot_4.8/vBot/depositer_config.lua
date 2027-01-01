@@ -44,7 +44,7 @@ local function refreshEntries()
           if child:getId() ~= "slot" then
             child:setTooltip("Clear item or double click to remove entry.")
             child.onDoubleClick = function(widget)
-              table.remove(config.items, table.find(entry))
+              table.removevalue(config.items, entry)
               panel:destroy()
             end
           end
@@ -56,7 +56,7 @@ local function refreshEntries()
       panel.item.onItemChange = function(widget)
         local id = widget:getItemId()
         if id < 100 then
-            table.remove(config.items, table.find(entry))
+            table.removevalue(config.items, entry)
             panel:destroy()
         else
             for i, data in ipairs(config.items) do
