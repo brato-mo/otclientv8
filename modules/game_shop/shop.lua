@@ -203,7 +203,7 @@ function onStoreOffers(categoryName, offers)
       if #category.offers ~= #offers then
         updated = true
       end
-      for i=1,#category.offers do
+      for i=1,math.min(#category.offers, #offers) do
         if category.offers[i].title ~= offers[i].name or category.offers[i].id ~= offers[i].id or category.offers[i].cost ~= offers[i].price then
           updated = true
         end

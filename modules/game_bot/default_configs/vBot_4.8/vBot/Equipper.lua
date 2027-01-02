@@ -652,8 +652,8 @@ local function unequipItem(table)
                     if not containerIsFull(container) then
                         if not cname:find("loot") and (cname:find("backpack") or cname:find("bag") or cname:find("chess")) then
                             dest = container
+                            break
                         end
-                        break
                     end
                 end
 
