@@ -275,7 +275,7 @@ onTalk(function(name, level, mode, text, channelId, pos)
       startCombo = true
     end
   end
-  if config.enabled and config.commandsEnabled and (config.shootLeader and name:lower() == config.shootLeader:lower()) or (config.sayLeader and name:lower() == config.sayLeader:lower()) or (config.castLeader and name:lower() == config.castLeader:lower()) then
+  if config.enabled and config.commandsEnabled and ((config.shootLeader and name:lower() == config.shootLeader:lower()) or (config.sayLeader and name:lower() == config.sayLeader:lower()) or (config.castLeader and name:lower() == config.castLeader:lower())) then
     if string.find(text, "ue") then
       say(config.spell)
     elseif string.find(text, "sd") then
